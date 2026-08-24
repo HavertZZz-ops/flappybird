@@ -1,5 +1,6 @@
 import pygame
 from scripts.cenas import Partida
+from scripts.cenas import Menu
 #from scripts.jogador import jogador
 #from scripts.cano import Cano
 
@@ -10,18 +11,19 @@ tela = pygame.display.set_mode(tamanhoTela)
 pygame.display.set_caption("FlappyBird Clone")
 relogio = pygame.time.Clock()
 corFundo = (86, 148, 214)
-#jog = jogador(tela,100,100) #cano = Cano(tela)
+#jog = jogador(tela,100,100) 
+# #cano = Cano(tela)
 listaCenas = {
     'partida': Partida(tela),
+    'menu': Menu(tela)
 }
-cenaAtual = 'partida'
+cenaAtual = 'menu'
 
 
 while True:
     for e in pygame.event.get():
         if e.type == pygame.QUIT:
             pygame.quit()
-
     tela.fill(corFundo)
     
     cenaAtual = listaCenas[cenaAtual].atualizar()
